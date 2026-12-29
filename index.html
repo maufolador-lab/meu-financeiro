@@ -3,11 +3,15 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#176b3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Meu Financeiro">
 <title>Meu Financeiro</title>
+
 <style>
-:root{
+:root {
 --green:#176b3a;
 --green2:#269451;
 --light:#eaf5ec;
@@ -17,86 +21,241 @@
 --red:#c94c4c;
 --border:#e8eee9;
 }
-*{box-sizing:border-box}
-body{
-margin:0;background:var(--bg);color:var(--text);
-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif
+
+* {
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
 }
-header{
+
+html {
+width:100%;
+min-height:100%;
+overflow-x:hidden;
+-webkit-text-size-adjust:100%;
+}
+
+body {
+margin:0;
+width:100%;
+min-height:100vh;
+min-height:100dvh;
+overflow-x:hidden;
+background:var(--bg);
+color:var(--text);
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+padding-bottom:env(safe-area-inset-bottom);
+}
+
+header {
 background:linear-gradient(135deg,var(--green),var(--green2));
-color:white;padding:25px 20px;border-radius:0 0 25px 25px
+color:white;
+padding:calc(25px + env(safe-area-inset-top)) 20px 25px;
+border-radius:0 0 25px 25px;
 }
-header h1{margin:0 0 5px;font-size:25px}
-header p{margin:0;font-size:13px;opacity:.85}
-main{max-width:760px;margin:auto;padding:17px 13px 40px}
-.card{
-background:white;padding:18px;border:1px solid var(--border);
-border-radius:19px;margin-bottom:15px;
-box-shadow:0 4px 15px #193b2908
+
+header h1 {margin:0 0 5px;font-size:25px}
+header p {margin:0;font-size:13px;opacity:.85}
+
+main {
+width:100%;
+max-width:760px;
+margin:auto;
+padding:17px 13px calc(40px + env(safe-area-inset-bottom));
 }
-.card h3{margin:0 0 15px;font-size:17px}
-.balance-card{
+
+.card {
+background:white;
+padding:18px;
+border:1px solid var(--border);
+border-radius:19px;
+margin-bottom:15px;
+box-shadow:0 4px 15px #193b2908;
+}
+
+.card h3 {margin:0 0 15px;font-size:17px}
+
+.balance-card {
 background:linear-gradient(135deg,#176b3a,#269451);
-color:white;border:0;padding:23px
+color:white;
+border:0;
+padding:23px;
 }
-.balance{font-size:35px;font-weight:750;margin:12px 0 18px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.summary{
-background:white;border:1px solid var(--border);
-border-radius:15px;padding:14px;min-width:0
+
+.balance {
+font-size:clamp(27px,8vw,35px);
+font-weight:750;
+margin:12px 0 18px;
+overflow-wrap:anywhere;
 }
-.value{display:block;font-size:18px;font-weight:700;margin-top:7px}
-.green{color:#16834a}
-.red{color:var(--red)}
-.small{font-size:12px;color:var(--muted)}
-label{
-display:block;font-size:13px;font-weight:600;
-margin:13px 0 6px;color:#52675a
+
+.grid {
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:11px;
 }
-input,select{
-width:100%;padding:13px;border:1px solid #dce7de;
-background:#fbfdfb;border-radius:11px;font-size:15px;color:var(--text)
+
+.summary {
+background:white;
+border:1px solid var(--border);
+border-radius:15px;
+padding:14px;
+min-width:0;
 }
-button{
-padding:13px;border:0;border-radius:12px;
-background:var(--green);color:white;font-size:14px;font-weight:700;
-cursor:pointer
+
+.value {
+display:block;
+font-size:clamp(15px,4.5vw,19px);
+font-weight:700;
+margin-top:7px;
+overflow-wrap:anywhere;
 }
-.primary{width:100%;margin-top:14px}
-.secondary{background:var(--light);color:var(--green)}
-.danger{background:#fff0f0;color:var(--red)}
-.tabs{
-display:grid;grid-template-columns:repeat(4,1fr);
-gap:7px;margin-bottom:15px
+
+.green {color:#16834a}
+.red {color:var(--red)}
+.small {font-size:12px;color:var(--muted)}
+
+label {
+display:block;
+font-size:13px;
+font-weight:600;
+margin:13px 0 6px;
+color:#52675a;
 }
-.tab{
-background:white;color:#52675a;border:1px solid var(--border);
-padding:12px 4px;font-size:12px
+
+input,select {
+width:100%;
+min-width:0;
+min-height:48px;
+padding:12px;
+border:1px solid #dce7de;
+background:#fbfdfb;
+border-radius:12px;
+font-size:16px;
+color:var(--text);
+font-family:inherit;
 }
-.tab.active{background:var(--green);color:white}
-.row{display:flex;justify-content:space-between;align-items:center;gap:9px}
-.item{padding:13px 0;border-bottom:1px solid var(--border)}
-.item:last-child{border-bottom:0}
-.badge{font-size:11px;padding:5px 9px;border-radius:20px;background:var(--light);color:var(--green)}
-.badge.paid{background:#e8f5eb;color:#16834a}
-.badge.pending{background:#fff3df;color:#a56810}
-.empty{text-align:center;padding:22px 5px;color:var(--muted);font-size:13px}
-.section{display:none}
-.section.active{display:block}
-#login{display:none;max-width:430px;margin:30px auto}
-#app{display:none}
-.bar{height:9px;background:#e6eee7;border-radius:20px;overflow:hidden}
-.bar span{display:block;height:100%;background:#269451;border-radius:20px}
-@media(max-width:420px){
-main{padding:14px 11px 30px}
-.card{padding:16px}
-.balance{font-size:31px}
-.tab{font-size:11px}
+
+button {
+min-height:46px;
+padding:13px;
+border:0;
+border-radius:13px;
+background:var(--green);
+color:white;
+font-size:14px;
+font-weight:700;
+cursor:pointer;
+touch-action:manipulation;
+font-family:inherit;
 }
+
+button:active {opacity:.8;transform:scale(.98)}
+.primary {width:100%;min-height:50px;margin-top:14px}
+.secondary {background:var(--light);color:var(--green)}
+.danger {background:#fff0f0;color:var(--red)}
+
+.tabs {
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:7px;
+margin-bottom:15px;
+position:sticky;
+top:0;
+z-index:20;
+background:var(--bg);
+padding:8px 0;
+}
+
+.tab {
+background:white;
+color:#52675a;
+border:1px solid var(--border);
+min-height:48px;
+padding:10px 3px;
+font-size:12px;
+}
+
+.tab.active {background:var(--green);color:white}
+
+.row {
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:9px;
+min-width:0;
+}
+
+.item {padding:13px 0;border-bottom:1px solid var(--border)}
+.item:last-child {border-bottom:0}
+.item strong {overflow-wrap:anywhere}
+
+.badge {
+font-size:11px;
+padding:5px 9px;
+border-radius:20px;
+background:var(--light);
+color:var(--green);
+}
+
+.badge.paid {background:#e8f5eb;color:#16834a}
+.badge.pending {background:#fff3df;color:#a56810}
+
+.empty {
+text-align:center;
+padding:22px 5px;
+color:var(--muted);
+font-size:13px;
+}
+
+.section {display:none}
+.section.active {display:block}
+
+#login {
+display:none;
+width:100%;
+max-width:430px;
+margin:30px auto;
+}
+
+#app {display:none}
+
+.bar {
+height:9px;
+background:#e6eee7;
+border-radius:20px;
+overflow:hidden;
+}
+
+.bar span {
+display:block;
+height:100%;
+background:#269451;
+border-radius:20px;
+}
+
+@media(max-width:390px) {
+main {padding:14px 11px calc(30px + env(safe-area-inset-bottom))}
+.card {padding:15px;border-radius:17px}
+.balance-card {padding:20px 16px}
+.tab {font-size:10px;padding:9px 2px}
+.summary {padding:11px 9px}
+.small {font-size:11px}
+}
+
+@media(orientation:landscape) and (max-height:500px) {
+header {
+padding-top:calc(12px + env(safe-area-inset-top));
+padding-bottom:15px;
+}
+main {max-width:900px}
+}
+
+input,select,button {max-width:100%}
+.item .row {flex-wrap:wrap}
 </style>
 </head>
-<body>
 
+<body>
 <header>
 <h1>Meu Financeiro</h1>
 <p>Seu dinheiro organizado, sua vida mais tranquila.</p>
@@ -115,7 +274,6 @@ main{padding:14px 11px 30px}
 </section>
 
 <section id="app">
-
 <div class="tabs">
 <button class="tab active" data-tab="home" onclick="showTab('home')">Início</button>
 <button class="tab" data-tab="entries" onclick="showTab('entries')">Lançamentos</button>
@@ -123,7 +281,6 @@ main{padding:14px 11px 30px}
 <button class="tab" data-tab="reports" onclick="showTab('reports')">Relatórios</button>
 </div>
 
-<!-- INÍCIO -->
 <div id="home" class="section active">
 <div class="row">
 <div>
@@ -180,7 +337,6 @@ main{padding:14px 11px 30px}
 </div>
 </div>
 
-<!-- LANÇAMENTOS -->
 <div id="entries" class="section">
 <div class="card">
 <h3>Novo lançamento</h3>
@@ -235,7 +391,6 @@ main{padding:14px 11px 30px}
 </div>
 </div>
 
-<!-- CARTÃO -->
 <div id="card" class="section">
 <div class="card balance-card">
 <div class="row">
@@ -250,7 +405,6 @@ main{padding:14px 11px 30px}
 <div class="card">
 <h3>Registrar compra no cartão</h3>
 <p class="small">Registre compras e parcelas sem alterar novamente o saldo da conta.</p>
-
 <label>Descrição da compra</label>
 <input id="purchaseDescription" placeholder="Ex.: Supermercado">
 
@@ -291,7 +445,6 @@ main{padding:14px 11px 30px}
 <h3>Registrar fatura manual</h3>
 <label>Nome da fatura</label>
 <input id="invoiceDescription" placeholder="Ex.: Fatura do cartão">
-
 <div class="grid">
 <div>
 <label>Valor da fatura (R$)</label>
@@ -302,7 +455,6 @@ main{padding:14px 11px 30px}
 <input id="invoiceDue" type="date">
 </div>
 </div>
-
 <label>Mês de referência</label>
 <input id="invoiceMonth" type="month">
 <button class="primary" onclick="addInvoice()">Salvar fatura</button>
@@ -319,7 +471,6 @@ main{padding:14px 11px 30px}
 </div>
 </div>
 
-<!-- RELATÓRIOS -->
 <div id="reports" class="section">
 <div class="card">
 <h3>Relatório financeiro</h3>
@@ -352,7 +503,6 @@ main{padding:14px 11px 30px}
 </div>
 </div>
 
-<!-- SEGURANÇA -->
 <div class="card">
 <h3>Segurança e dados</h3>
 <p class="small">Os dados são criptografados e armazenados neste navegador.</p>
@@ -365,44 +515,109 @@ main{padding:14px 11px 30px}
 </div>
 </section>
 </main>
+</body>
+</html>
 
 <script>
 const DB="meuFinanceiroEncryptedV1";
 const SALT="meuFinanceiroSaltV1";
-let data={transactions:[],invoices:[],purchases:[]};
+
+let data={
+ transactions:[],
+ invoices:[],
+ purchases:[]
+};
+
 let cryptoKey=null;
 
 const $=id=>document.getElementById(id);
-const money=n=>Number(n).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+
+const money=n=>Number(n).toLocaleString("pt-BR",{
+ style:"currency",
+ currency:"BRL"
+});
 
 function today(){
  const d=new Date();
- return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+ return new Date(d.getTime()-d.getTimezoneOffset()*60000)
+ .toISOString().slice(0,10);
 }
 
 function safe(v){
- return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ return String(v).replace(/[&<>"']/g,c=>({
+ "&":"&amp;",
+ "<":"&lt;",
+ ">":"&gt;",
+ '"':"&quot;",
+ "'":"&#39;"
+ }[c]));
 }
 
 async function derive(password,salt){
- const material=await crypto.subtle.importKey("raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveKey"]);
- return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:310000,hash:"SHA-256"},material,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+ const material=await crypto.subtle.importKey(
+ "raw",
+ new TextEncoder().encode(password),
+ "PBKDF2",
+ false,
+ ["deriveKey"]
+ );
+
+ return crypto.subtle.deriveKey(
+ {
+ name:"PBKDF2",
+ salt,
+ iterations:310000,
+ hash:"SHA-256"
+ },
+ material,
+ {
+ name:"AES-GCM",
+ length:256
+ },
+ false,
+ ["encrypt","decrypt"]
+ );
 }
 
 async function encrypt(value){
  const iv=crypto.getRandomValues(new Uint8Array(12));
- const result=await crypto.subtle.encrypt({name:"AES-GCM",iv},cryptoKey,new TextEncoder().encode(JSON.stringify(value)));
- return JSON.stringify({iv:Array.from(iv),data:Array.from(new Uint8Array(result))});
+
+ const result=await crypto.subtle.encrypt(
+ {name:"AES-GCM",iv},
+ cryptoKey,
+ new TextEncoder().encode(JSON.stringify(value))
+ );
+
+ return JSON.stringify({
+ iv:Array.from(iv),
+ data:Array.from(new Uint8Array(result))
+ });
 }
 
 async function decrypt(blob,key=cryptoKey){
  const obj=JSON.parse(blob);
- const result=await crypto.subtle.decrypt({name:"AES-GCM",iv:new Uint8Array(obj.iv)},key,new Uint8Array(obj.data));
+
+ const result=await crypto.subtle.decrypt(
+ {
+ name:"AES-GCM",
+ iv:new Uint8Array(obj.iv)
+ },
+ key,
+ new Uint8Array(obj.data)
+ );
+
  return JSON.parse(new TextDecoder().decode(result));
 }
 
 function normalize(v){
- if(Array.isArray(v))return {transactions:v,invoices:[],purchases:[]};
+ if(Array.isArray(v)){
+  return {
+   transactions:v,
+   invoices:[],
+   purchases:[]
+  };
+ }
+
  return {
   transactions:Array.isArray(v.transactions)?v.transactions:[],
   invoices:Array.isArray(v.invoices)?v.invoices:[],
@@ -417,31 +632,49 @@ async function save(){
 async function enterApp(){
  const password=$("password").value;
  $("error").textContent="";
- if(password.length<10){$("error").textContent="Use pelo menos 10 caracteres.";return;}
+
+ if(password.length<10){
+  $("error").textContent="Use pelo menos 10 caracteres.";
+  return;
+ }
+
  try{
   let saltText=localStorage.getItem(SALT);
+
   if(!saltText){
    const salt=crypto.getRandomValues(new Uint8Array(16));
    saltText=Array.from(salt).join(",");
+
    localStorage.setItem(SALT,saltText);
    cryptoKey=await derive(password,salt);
    await save();
+
   }else{
-   cryptoKey=await derive(password,new Uint8Array(saltText.split(",").map(Number)));
+   cryptoKey=await derive(
+    password,
+    new Uint8Array(saltText.split(",").map(Number))
+   );
+
    const stored=localStorage.getItem(DB);
+
    if(!stored)throw Error();
+
    data=normalize(await decrypt(stored));
   }
+
   $("login").style.display="none";
   $("app").style.display="block";
   $("password").value="";
+
   $("month").value=today().slice(0,7);
   $("date").value=today();
   $("purchaseDate").value=today();
   $("invoiceDue").value=today();
   $("invoiceMonth").value=today().slice(0,7);
   $("reportYear").value=new Date().getFullYear();
+
   renderAll();
+
  }catch(e){
   cryptoKey=null;
   $("error").textContent="Senha incorreta ou dados inválidos.";
@@ -449,28 +682,56 @@ async function enterApp(){
 }
 
 function showTab(name){
- document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
- document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+ document.querySelectorAll(".section").forEach(s=>{
+  s.classList.remove("active");
+ });
+
+ document.querySelectorAll(".tab").forEach(b=>{
+  b.classList.remove("active");
+ });
+
  $(name).classList.add("active");
- document.querySelector('[data-tab="'+name+'"]').classList.add("active");
+
+ document.querySelector('[data-tab="'+name+'"]')
+ .classList.add("active");
+
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
 async function addTransaction(){
  const description=$("description").value.trim();
  const amount=Number($("amount").value);
  const date=$("date").value;
- if(!description||!Number.isFinite(amount)||amount<=0||!date){alert("Preencha todos os campos.");return;}
- data.transactions.push({id:crypto.randomUUID(),description,amount,date,type:$("type").value,category:$("category").value});
+
+ if(!description||!Number.isFinite(amount)||amount<=0||!date){
+  alert("Preencha todos os campos.");
+  return;
+ }
+
+ data.transactions.push({
+  id:crypto.randomUUID(),
+  description,
+  amount,
+  date,
+  type:$("type").value,
+  category:$("category").value
+ });
+
  await save();
+
  $("description").value="";
  $("amount").value="";
+
  renderAll();
 }
 
 async function removeTransaction(id){
  if(!confirm("Excluir lançamento?"))return;
+
  data.transactions=data.transactions.filter(t=>t.id!==id);
- await save();renderAll();
+
+ await save();
+ renderAll();
 }
 
 async function addPurchase(){
@@ -478,9 +739,25 @@ async function addPurchase(){
  const amount=Number($("purchaseAmount").value);
  const date=$("purchaseDate").value;
  const installments=Number($("purchaseInstallments").value);
- if(!description||!Number.isFinite(amount)||amount<=0||!date||!Number.isInteger(installments)||installments<1||installments>48){alert("Confira os dados da compra.");return;}
- data.purchases.push({id:crypto.randomUUID(),description,amount,date,installments,category:$("purchaseCategory").value});
- await save();renderAll();
+
+ if(!description||!Number.isFinite(amount)||amount<=0||!date||
+ !Number.isInteger(installments)||installments<1||installments>48){
+  alert("Confira os dados da compra.");
+  return;
+ }
+
+ data.purchases.push({
+  id:crypto.randomUUID(),
+  description,
+  amount,
+  date,
+  installments,
+  category:$("purchaseCategory").value
+ });
+
+ await save();
+ renderAll();
+
  $("purchaseDescription").value="";
  $("purchaseAmount").value="";
  $("purchaseInstallments").value="1";
@@ -488,8 +765,11 @@ async function addPurchase(){
 
 async function removePurchase(id){
  if(!confirm("Excluir compra?"))return;
+
  data.purchases=data.purchases.filter(p=>p.id!==id);
- await save();renderAll();
+
+ await save();
+ renderAll();
 }
 
 async function addInvoice(){
@@ -497,119 +777,332 @@ async function addInvoice(){
  const amount=Number($("invoiceAmount").value);
  const due=$("invoiceDue").value;
  const month=$("invoiceMonth").value;
- if(!description||!Number.isFinite(amount)||amount<=0||!due||!month){alert("Preencha todos os campos.");return;}
- data.invoices.push({id:crypto.randomUUID(),description,amount,due,month,status:"pendente"});
- await save();renderAll();
+
+ if(!description||!Number.isFinite(amount)||amount<=0||!due||!month){
+  alert("Preencha todos os campos.");
+  return;
+ }
+
+ data.invoices.push({
+  id:crypto.randomUUID(),
+  description,
+  amount,
+  due,
+  month,
+  status:"pendente"
+ });
+
+ await save();
+ renderAll();
+
  $("invoiceDescription").value="";
  $("invoiceAmount").value="";
 }
 
 async function toggleInvoice(id){
  const i=data.invoices.find(x=>x.id===id);
+
  if(!i)return;
+
  i.status=i.status==="pago"?"pendente":"pago";
- await save();renderAll();
+
+ await save();
+ renderAll();
 }
 
 async function removeInvoice(id){
  if(!confirm("Excluir fatura?"))return;
- data.invoices=data.invoices.filter(i=>i.id!==id);
- await save();renderAll();
-}
 
+ data.invoices=data.invoices.filter(i=>i.id!==id);
+
+ await save();
+ renderAll();
+}
+</script>
+
+<script>
 function renderAll(){
- renderHome();renderEntries();renderCard();renderReports();
+ renderHome();
+ renderEntries();
+ renderCard();
+ renderReports();
 }
 
 function renderHome(){
  const month=$("month").value;
+
  const list=data.transactions.filter(t=>t.date.startsWith(month));
- const inc=list.filter(t=>t.type==="receita").reduce((s,t)=>s+t.amount,0);
- const exp=list.filter(t=>t.type==="despesa").reduce((s,t)=>s+t.amount,0);
+
+ const inc=list.filter(t=>t.type==="receita")
+ .reduce((s,t)=>s+t.amount,0);
+
+ const exp=list.filter(t=>t.type==="despesa")
+ .reduce((s,t)=>s+t.amount,0);
+
  $("income").textContent=money(inc);
  $("expense").textContent=money(exp);
  $("balance").textContent=money(inc-exp);
+
  $("balanceIncome").textContent="Receitas: "+money(inc);
  $("balanceExpense").textContent="Despesas: "+money(exp);
- $("pendingInvoices").textContent=money(data.invoices.filter(i=>i.status==="pendente").reduce((s,i)=>s+i.amount,0));
- $("paidInvoices").textContent=money(data.invoices.filter(i=>i.status==="pago").reduce((s,i)=>s+i.amount,0));
- const recent=data.transactions.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
- $("recent").innerHTML=recent.map(t=>`<div class="item row"><div><strong>${safe(t.description)}</strong><div class="small">${safe(t.category)} · ${t.date.split("-").reverse().join("/")}</div></div><strong class="${t.type==="receita"?"green":"red"}">${t.type==="receita"?"+":"-"} ${money(t.amount)}</strong></div>`).join("")||'<div class="empty">Nenhum lançamento cadastrado.</div>';
+
+ $("pendingInvoices").textContent=money(
+ data.invoices.filter(i=>i.status==="pendente")
+ .reduce((s,i)=>s+i.amount,0)
+ );
+
+ $("paidInvoices").textContent=money(
+ data.invoices.filter(i=>i.status==="pago")
+ .reduce((s,i)=>s+i.amount,0)
+ );
+
+ const recent=data.transactions.slice()
+ .sort((a,b)=>b.date.localeCompare(a.date))
+ .slice(0,5);
+
+ $("recent").innerHTML=recent.map(t=>`
+ <div class="item row">
+  <div>
+   <strong>${safe(t.description)}</strong>
+   <div class="small">
+    ${safe(t.category)} · ${t.date.split("-").reverse().join("/")}
+   </div>
+  </div>
+  <strong class="${t.type==="receita"?"green":"red"}">
+   ${t.type==="receita"?"+":"-"} ${money(t.amount)}
+  </strong>
+ </div>
+ `).join("")||'<div class="empty">Nenhum lançamento cadastrado.</div>';
 }
 
 function renderEntries(){
  const month=$("month").value;
- const list=data.transactions.filter(t=>t.date.startsWith(month)).slice().sort((a,b)=>b.date.localeCompare(a.date));
+
+ const list=data.transactions.filter(t=>t.date.startsWith(month))
+ .slice()
+ .sort((a,b)=>b.date.localeCompare(a.date));
+
  $("entryCount").textContent=list.length+" registros";
- $("transactions").innerHTML=list.map(t=>`<div class="item"><div class="row"><strong>${safe(t.description)}</strong><strong class="${t.type==="receita"?"green":"red"}">${t.type==="receita"?"+":"-"} ${money(t.amount)}</strong></div><div class="row" style="margin-top:8px"><span class="small">${safe(t.category)} · ${t.date.split("-").reverse().join("/")}</span><button class="danger" onclick="removeTransaction('${t.id}')">Excluir</button></div></div>`).join("")||'<div class="empty">Nenhum lançamento neste mês.</div>';
+
+ $("transactions").innerHTML=list.map(t=>`
+ <div class="item">
+  <div class="row">
+   <strong>${safe(t.description)}</strong>
+   <strong class="${t.type==="receita"?"green":"red"}">
+    ${t.type==="receita"?"+":"-"} ${money(t.amount)}
+   </strong>
+  </div>
+  <div class="row" style="margin-top:8px">
+   <span class="small">
+    ${safe(t.category)} · ${t.date.split("-").reverse().join("/")}
+   </span>
+   <button class="danger" onclick="removeTransaction('${t.id}')">Excluir</button>
+  </div>
+ </div>
+ `).join("")||'<div class="empty">Nenhum lançamento neste mês.</div>';
 }
 
 function renderCard(){
- const pending=data.invoices.filter(i=>i.status==="pendente").reduce((s,i)=>s+i.amount,0);
+ const pending=data.invoices.filter(i=>i.status==="pendente")
+ .reduce((s,i)=>s+i.amount,0);
+
  $("cardOpenTotal").textContent=money(pending);
- $("invoices").innerHTML=data.invoices.slice().sort((a,b)=>a.due.localeCompare(b.due)).map(i=>`<div class="item"><div class="row"><strong>${safe(i.description)}</strong><strong>${money(i.amount)}</strong></div><div class="row" style="margin-top:8px"><span class="small">Vencimento: ${i.due.split("-").reverse().join("/")} · ${i.month}</span><span class="badge ${i.status==="pago"?"paid":"pending"}">${i.status==="pago"?"Paga":"Pendente"}</span></div><div class="grid" style="margin-top:9px"><button class="secondary" onclick="toggleInvoice('${i.id}')">${i.status==="pago"?"Marcar pendente":"Marcar paga"}</button><button class="danger" onclick="removeInvoice('${i.id}')">Excluir</button></div></div>`).join("")||'<div class="empty">Nenhuma fatura cadastrada.</div>';
- $("purchases").innerHTML=data.purchases.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<div class="item"><div class="row"><strong>${safe(p.description)}</strong><strong>${money(p.amount)}</strong></div><div class="row" style="margin-top:7px"><span class="small">${safe(p.category)} · ${p.date.split("-").reverse().join("/")}</span><span class="small">${p.installments}x de ${money(p.amount/p.installments)}</span></div><div style="margin-top:8px;text-align:right"><button class="danger" onclick="removePurchase('${p.id}')">Excluir compra</button></div></div>`).join("")||'<div class="empty">Nenhuma compra registrada.</div>';
+
+ $("invoices").innerHTML=data.invoices.slice()
+ .sort((a,b)=>a.due.localeCompare(b.due))
+ .map(i=>`
+ <div class="item">
+  <div class="row">
+   <strong>${safe(i.description)}</strong>
+   <strong>${money(i.amount)}</strong>
+  </div>
+
+  <div class="row" style="margin-top:8px">
+   <span class="small">
+    Vencimento: ${i.due.split("-").reverse().join("/")} · ${i.month}
+   </span>
+   <span class="badge ${i.status==="pago"?"paid":"pending"}">
+    ${i.status==="pago"?"Paga":"Pendente"}
+   </span>
+  </div>
+
+  <div class="grid" style="margin-top:9px">
+   <button class="secondary" onclick="toggleInvoice('${i.id}')">
+    ${i.status==="pago"?"Marcar pendente":"Marcar paga"}
+   </button>
+   <button class="danger" onclick="removeInvoice('${i.id}')">
+    Excluir
+   </button>
+  </div>
+ </div>
+ `).join("")||'<div class="empty">Nenhuma fatura cadastrada.</div>';
+
+ $("purchases").innerHTML=data.purchases.slice()
+ .sort((a,b)=>b.date.localeCompare(a.date))
+ .map(p=>`
+ <div class="item">
+  <div class="row">
+   <strong>${safe(p.description)}</strong>
+   <strong>${money(p.amount)}</strong>
+  </div>
+
+  <div class="row" style="margin-top:7px">
+   <span class="small">
+    ${safe(p.category)} · ${p.date.split("-").reverse().join("/")}
+   </span>
+   <span class="small">
+    ${p.installments}x de ${money(p.amount/p.installments)}
+   </span>
+  </div>
+
+  <div style="margin-top:8px;text-align:right">
+   <button class="danger" onclick="removePurchase('${p.id}')">
+    Excluir compra
+   </button>
+  </div>
+ </div>
+ `).join("")||'<div class="empty">Nenhuma compra registrada.</div>';
 }
 
 function renderReports(){
  if(!$("reportYear").value)return;
+
  const year=String($("reportYear").value);
+
  const list=data.transactions.filter(t=>t.date.startsWith(year));
- const inc=list.filter(t=>t.type==="receita").reduce((s,t)=>s+t.amount,0);
- const exp=list.filter(t=>t.type==="despesa").reduce((s,t)=>s+t.amount,0);
+
+ const inc=list.filter(t=>t.type==="receita")
+ .reduce((s,t)=>s+t.amount,0);
+
+ const exp=list.filter(t=>t.type==="despesa")
+ .reduce((s,t)=>s+t.amount,0);
+
  $("yearIncome").textContent=money(inc);
  $("yearExpense").textContent=money(exp);
  $("yearBalance").textContent=money(inc-exp);
+
  const categories={};
- list.filter(t=>t.type==="despesa").forEach(t=>categories[t.category]=(categories[t.category]||0)+t.amount);
+
+ list.filter(t=>t.type==="despesa").forEach(t=>{
+  categories[t.category]=(categories[t.category]||0)+t.amount;
+ });
+
  const total=Object.values(categories).reduce((a,b)=>a+b,0);
- $("categoryReport").innerHTML=Object.entries(categories).sort((a,b)=>b[1]-a[1]).map(([name,value])=>`<div style="margin-bottom:15px"><div class="row"><strong>${safe(name)}</strong><span>${money(value)}</span></div><div class="bar" style="margin-top:7px"><span style="width:${total?value/total*100:0}%"></span></div><div class="small">${total?(value/total*100).toFixed(1):0}% das despesas</div></div>`).join("")||'<div class="empty">Sem despesas neste ano.</div>';
+
+ $("categoryReport").innerHTML=Object.entries(categories)
+ .sort((a,b)=>b[1]-a[1])
+ .map(([name,value])=>`
+ <div style="margin-bottom:15px">
+  <div class="row">
+   <strong>${safe(name)}</strong>
+   <span>${money(value)}</span>
+  </div>
+  <div class="bar" style="margin-top:7px">
+   <span style="width:${total?value/total*100:0}%"></span>
+  </div>
+  <div class="small">
+   ${total?(value/total*100).toFixed(1):0}% das despesas
+  </div>
+ </div>
+ `).join("")||'<div class="empty">Sem despesas neste ano.</div>';
+
  const names=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+
  $("monthlyReport").innerHTML=names.map((name,index)=>{
   const m=year+"-"+String(index+1).padStart(2,"0");
+
   const entries=list.filter(t=>t.date.startsWith(m));
-  const mi=entries.filter(t=>t.type==="receita").reduce((s,t)=>s+t.amount,0);
-  const me=entries.filter(t=>t.type==="despesa").reduce((s,t)=>s+t.amount,0);
-  return `<div class="item"><div class="row"><strong>${name}</strong><strong>${money(mi-me)}</strong></div><div class="small">Entradas ${money(mi)} · Saídas ${money(me)}</div></div>`;
+
+  const mi=entries.filter(t=>t.type==="receita")
+  .reduce((s,t)=>s+t.amount,0);
+
+  const me=entries.filter(t=>t.type==="despesa")
+  .reduce((s,t)=>s+t.amount,0);
+
+  return `
+  <div class="item">
+   <div class="row">
+    <strong>${name}</strong>
+    <strong>${money(mi-me)}</strong>
+   </div>
+   <div class="small">
+    Entradas ${money(mi)} · Saídas ${money(me)}
+   </div>
+  </div>
+  `;
  }).join("");
 }
 
 function backup(){
- const content=JSON.stringify({version:2,salt:localStorage.getItem(SALT),database:localStorage.getItem(DB)});
+ const content=JSON.stringify({
+  version:2,
+  salt:localStorage.getItem(SALT),
+  database:localStorage.getItem(DB)
+ });
+
  const blob=new Blob([content],{type:"application/json"});
  const url=URL.createObjectURL(blob);
+
  const a=document.createElement("a");
- a.href=url;a.download="meu-financeiro-backup.json";a.click();
+ a.href=url;
+ a.download="meu-financeiro-backup.json";
+ a.click();
+
  URL.revokeObjectURL(url);
 }
 
 async function restoreBackup(){
  const file=$("restoreFile").files[0];
- if(!file){alert("Selecione um backup.");return;}
+
+ if(!file){
+  alert("Selecione um backup.");
+  return;
+ }
+
  if(!confirm("A restauração substituirá os dados atuais. Continuar?"))return;
+
  try{
   const b=JSON.parse(await file.text());
+
   if(!b.salt||!b.database)throw Error();
+
   const password=prompt("Digite a senha do backup:");
+
   if(!password)return;
+
   const salt=new Uint8Array(b.salt.split(",").map(Number));
   const key=await derive(password,salt);
+
   const restored=normalize(await decrypt(b.database,key));
+
   const oldDB=localStorage.getItem(DB);
   const oldSalt=localStorage.getItem(SALT);
   const oldKey=cryptoKey;
+  const oldData=data;
+
   try{
-   cryptoKey=key;data=restored;
+   cryptoKey=key;
+   data=restored;
+
    localStorage.setItem(SALT,b.salt);
    await save();
+
   }catch(e){
    cryptoKey=oldKey;
-   if(oldDB===null)localStorage.removeItem(DB);else localStorage.setItem(DB,oldDB);
-   if(oldSalt===null)localStorage.removeItem(SALT);else localStorage.setItem(SALT,oldSalt);
+   data=oldData;
+
+   if(oldDB===null)localStorage.removeItem(DB);
+   else localStorage.setItem(DB,oldDB);
+
+   if(oldSalt===null)localStorage.removeItem(SALT);
+   else localStorage.setItem(SALT,oldSalt);
+
    throw e;
   }
+
   renderAll();
   alert("Backup restaurado!");
+
  }catch(e){
   alert("Não foi possível restaurar. Confira arquivo e senha.");
  }
@@ -617,18 +1110,34 @@ async function restoreBackup(){
 
 async function changePassword(){
  const next=prompt("Nova senha (mínimo 10 caracteres):");
- if(!next||next.length<10){alert("Senha muito curta.");return;}
- const salt=new Uint8Array(localStorage.getItem(SALT).split(",").map(Number));
+
+ if(!next||next.length<10){
+  alert("Senha muito curta.");
+  return;
+ }
+
+ const salt=new Uint8Array(
+  localStorage.getItem(SALT).split(",").map(Number)
+ );
+
  cryptoKey=await derive(next,salt);
  await save();
+
  alert("Senha alterada. Guarde sua nova senha.");
 }
 
 function lockApp(){
  cryptoKey=null;
- data={transactions:[],invoices:[],purchases:[]};
+
+ data={
+  transactions:[],
+  invoices:[],
+  purchases:[]
+ };
+
  $("app").style.display="none";
  $("login").style.display="block";
+
  $("loginTitle").textContent="Bem-vindo de volta!";
  $("loginHelp").textContent="Digite sua senha para acessar.";
 }
@@ -637,9 +1146,9 @@ if(!window.crypto?.subtle){
  alert("Abra o aplicativo usando HTTPS.");
 }else{
  $("login").style.display="block";
+
  if(!localStorage.getItem(SALT)){
   $("loginTitle").textContent="Crie sua senha";
  }
 }
 </script>
-
