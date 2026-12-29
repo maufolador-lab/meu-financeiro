@@ -3,737 +3,643 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#176b3a">
 <title>Meu Financeiro</title>
-
 <style>
-:root {
-  --green:#176b3a;
-  --green2:#269451;
-  --light:#eaf5ec;
-  --bg:#f5f8f5;
-  --text:#193b29;
-  --muted:#77877c;
-  --red:#c94c4c;
-  --border:#e8eee9;
+:root{
+--green:#176b3a;
+--green2:#269451;
+--light:#eaf5ec;
+--bg:#f5f8f5;
+--text:#193b29;
+--muted:#77877c;
+--red:#c94c4c;
+--border:#e8eee9;
 }
-
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+*{box-sizing:border-box}
+body{
+margin:0;background:var(--bg);color:var(--text);
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif
 }
-
-header {
-  background:linear-gradient(135deg,var(--green),var(--green2));
-  color:white;
-  padding:27px 20px;
-  border-radius:0 0 27px 27px;
-  box-shadow:0 7px 22px #176b3a22;
+header{
+background:linear-gradient(135deg,var(--green),var(--green2));
+color:white;padding:25px 20px;border-radius:0 0 25px 25px
 }
-
-header h1 {
-  margin:0 0 6px;
-  font-size:26px;
-  letter-spacing:-.7px;
+header h1{margin:0 0 5px;font-size:25px}
+header p{margin:0;font-size:13px;opacity:.85}
+main{max-width:760px;margin:auto;padding:17px 13px 40px}
+.card{
+background:white;padding:18px;border:1px solid var(--border);
+border-radius:19px;margin-bottom:15px;
+box-shadow:0 4px 15px #193b2908
 }
-
-header div {
-  font-size:13px;
-  opacity:.85;
+.card h3{margin:0 0 15px;font-size:17px}
+.balance-card{
+background:linear-gradient(135deg,#176b3a,#269451);
+color:white;border:0;padding:23px
 }
-
-main {
-  max-width:760px;
-  margin:auto;
-  padding:20px 15px 35px;
+.balance{font-size:35px;font-weight:750;margin:12px 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.summary{
+background:white;border:1px solid var(--border);
+border-radius:15px;padding:14px;min-width:0
 }
-
-.card {
-  background:white;
-  padding:20px;
-  border:1px solid var(--border);
-  border-radius:21px;
-  margin-bottom:16px;
-  box-shadow:0 5px 18px #193b2908;
+.value{display:block;font-size:18px;font-weight:700;margin-top:7px}
+.green{color:#16834a}
+.red{color:var(--red)}
+.small{font-size:12px;color:var(--muted)}
+label{
+display:block;font-size:13px;font-weight:600;
+margin:13px 0 6px;color:#52675a
 }
-
-.card h3 {
-  margin:0 0 16px;
-  font-size:18px;
+input,select{
+width:100%;padding:13px;border:1px solid #dce7de;
+background:#fbfdfb;border-radius:11px;font-size:15px;color:var(--text)
 }
-
-.balance-card {
-  background:linear-gradient(135deg,#176b3a,#269451);
-  color:white;
-  border:none;
-  padding:24px;
+button{
+padding:13px;border:0;border-radius:12px;
+background:var(--green);color:white;font-size:14px;font-weight:700;
+cursor:pointer
 }
-
-.balance {
-  font-size:36px;
-  font-weight:750;
-  letter-spacing:-1.5px;
-  margin:12px 0 20px;
+.primary{width:100%;margin-top:14px}
+.secondary{background:var(--light);color:var(--green)}
+.danger{background:#fff0f0;color:var(--red)}
+.tabs{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:7px;margin-bottom:15px
 }
-
-.grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
+.tab{
+background:white;color:#52675a;border:1px solid var(--border);
+padding:12px 4px;font-size:12px
 }
-
-.summary {
-  background:#fff;
-  border:1px solid var(--border);
-  border-radius:17px;
-  padding:16px;
-}
-
-.summary .value {
-  display:block;
-  font-size:19px;
-  font-weight:700;
-  margin-top:8px;
-}
-
-.green { color:#16834a; }
-.red { color:var(--red); }
-
-label {
-  display:block;
-  font-size:13px;
-  font-weight:600;
-  margin:15px 0 7px;
-  color:#52675a;
-}
-
-input,select {
-  width:100%;
-  padding:14px;
-  border:1px solid #dce7de;
-  background:#fbfdfb;
-  border-radius:12px;
-  font-size:15px;
-  color:var(--text);
-  outline:none;
-}
-
-input:focus,select:focus {
-  border-color:var(--green);
-  box-shadow:0 0 0 3px #176b3a15;
-}
-
-button {
-  width:100%;
-  padding:15px;
-  border:none;
-  border-radius:13px;
-  background:var(--green);
-  color:white;
-  font-size:15px;
-  font-weight:700;
-  margin-top:13px;
-  cursor:pointer;
-}
-
-button:hover { background:#10552d; }
-
-button.secondary {
-  background:var(--light);
-  color:var(--green);
-}
-
-button.delete {
-  width:auto;
-  padding:8px 12px;
-  margin:0;
-  background:#fff0f0;
-  color:var(--red);
-  font-size:12px;
-}
-
-.row {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-
-.small {
-  font-size:12px;
-  color:var(--muted);
-}
-
-.item {
-  border-bottom:1px solid var(--border);
-  padding:15px 0;
-}
-
-.item:last-child { border-bottom:0; }
-
-.section-title {
-  font-size:18px;
-  font-weight:700;
-  margin:4px 0 15px;
-}
-
-#app,#login { display:none; }
-
-.login-box {
-  max-width:430px;
-  margin:35px auto;
-}
-
-.login-icon {
-  width:65px;
-  height:65px;
-  background:var(--light);
-  color:var(--green);
-  border-radius:20px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  font-size:30px;
-  margin-bottom:17px;
-}
-
-.empty {
-  text-align:center;
-  padding:22px 5px;
-  color:var(--muted);
-  font-size:14px;
-}
-
-@media(max-width:420px) {
-  header { padding:24px 18px; }
-  main { padding:16px 12px 30px; }
-  .card { padding:17px; }
-  .balance { font-size:31px; }
+.tab.active{background:var(--green);color:white}
+.row{display:flex;justify-content:space-between;align-items:center;gap:9px}
+.item{padding:13px 0;border-bottom:1px solid var(--border)}
+.item:last-child{border-bottom:0}
+.badge{font-size:11px;padding:5px 9px;border-radius:20px;background:var(--light);color:var(--green)}
+.badge.paid{background:#e8f5eb;color:#16834a}
+.badge.pending{background:#fff3df;color:#a56810}
+.empty{text-align:center;padding:22px 5px;color:var(--muted);font-size:13px}
+.section{display:none}
+.section.active{display:block}
+#login{display:none;max-width:430px;margin:30px auto}
+#app{display:none}
+.bar{height:9px;background:#e6eee7;border-radius:20px;overflow:hidden}
+.bar span{display:block;height:100%;background:#269451;border-radius:20px}
+@media(max-width:420px){
+main{padding:14px 11px 30px}
+.card{padding:16px}
+.balance{font-size:31px}
+.tab{font-size:11px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>Meu Financeiro</h1>
-  <div>Seu dinheiro organizado, sua vida mais tranquila.</div>
+<h1>Meu Financeiro</h1>
+<p>Seu dinheiro organizado, sua vida mais tranquila.</p>
 </header>
 
 <main>
-
-<!-- LOGIN -->
-<section id="login" class="login-box">
-  <div class="card">
-    <div class="login-icon">✦</div>
-    <h2 id="loginTitle">Bem-vindo!</h2>
-    <p id="loginHelp" class="small">
-      Crie uma senha para proteger seus dados.
-    </p>
-
-    <label>Senha alfanumérica</label>
-    <input
-      id="password"
-      type="password"
-      autocomplete="current-password"
-      placeholder="Digite sua senha"
-    >
-
-    <button onclick="enterApp()">Entrar</button>
-    <p id="error" class="red"></p>
-    <p class="small">
-      Utilize uma senha com pelo menos 10 caracteres.
-    </p>
-  </div>
+<section id="login">
+<div class="card">
+<h2 id="loginTitle">Bem-vindo!</h2>
+<p class="small" id="loginHelp">Crie sua senha para proteger seus dados.</p>
+<label>Senha alfanumérica</label>
+<input id="password" type="password" autocomplete="current-password" placeholder="Mínimo de 10 caracteres">
+<button class="primary" onclick="enterApp()">Entrar</button>
+<p id="error" class="red"></p>
+</div>
 </section>
 
-<!-- APLICATIVO -->
 <section id="app">
 
-  <div class="row" style="margin:5px 3px 15px">
-    <div>
-      <div class="small">SEU PAINEL FINANCEIRO</div>
-      <div class="section-title">Visão geral</div>
-    </div>
-    <div style="font-size:25px">👋</div>
-  </div>
+<div class="tabs">
+<button class="tab active" data-tab="home" onclick="showTab('home')">Início</button>
+<button class="tab" data-tab="entries" onclick="showTab('entries')">Lançamentos</button>
+<button class="tab" data-tab="card" onclick="showTab('card')">Cartão</button>
+<button class="tab" data-tab="reports" onclick="showTab('reports')">Relatórios</button>
+</div>
 
-  <!-- SALDO -->
-  <div class="card balance-card">
-    <div class="row">
-      <span class="small" style="color:#d6ebdd">
-        SALDO DO MÊS
-      </span>
-      <span>◉</span>
-    </div>
+<!-- INÍCIO -->
+<div id="home" class="section active">
+<div class="row">
+<div>
+<div class="small">SEU PAINEL FINANCEIRO</div>
+<h2>Visão geral</h2>
+</div>
+<span style="font-size:25px">👋</span>
+</div>
 
-    <div class="balance" id="balance">R$ 0,00</div>
+<div class="card balance-card">
+<div class="small" style="color:#d6ebdd">SALDO DO MÊS</div>
+<div class="balance" id="balance">R$ 0,00</div>
+<div class="row">
+<span class="small" style="color:#d6ebdd" id="balanceIncome">Receitas: R$ 0,00</span>
+<span class="small" style="color:#d6ebdd" id="balanceExpense">Despesas: R$ 0,00</span>
+</div>
+</div>
 
-    <div class="row">
-      <span class="small" style="color:#d6ebdd" id="balanceIncome">
-        Receitas: R$ 0,00
-      </span>
-      <span class="small" style="color:#d6ebdd" id="balanceExpense">
-        Despesas: R$ 0,00
-      </span>
-    </div>
-  </div>
+<div class="grid">
+<div class="summary">
+<span class="green">↗ Receitas</span>
+<strong class="value green" id="income">R$ 0,00</strong>
+<span class="small">No mês</span>
+</div>
+<div class="summary">
+<span class="red">↘ Despesas</span>
+<strong class="value red" id="expense">R$ 0,00</strong>
+<span class="small">No mês</span>
+</div>
+</div>
 
-  <!-- RESUMO -->
-  <div class="grid" style="margin-bottom:16px">
-    <div class="summary">
-      <div class="green">↗ Receitas</div>
-      <span class="value green" id="income">R$ 0,00</span>
-      <span class="small">Entradas do mês</span>
-    </div>
+<div class="card" style="margin-top:15px">
+<h3>Consultar período</h3>
+<label>Mês</label>
+<input type="month" id="month" onchange="renderAll()">
+</div>
 
-    <div class="summary">
-      <div class="red">↘ Despesas</div>
-      <span class="value red" id="expense">R$ 0,00</span>
-      <span class="small">Saídas do mês</span>
-    </div>
-  </div>
+<div class="card">
+<h3>Resumo do cartão</h3>
+<div class="row">
+<span class="small">Faturas pendentes</span>
+<strong id="pendingInvoices">R$ 0,00</strong>
+</div>
+<div class="row" style="margin-top:12px">
+<span class="small">Faturas pagas</span>
+<strong class="green" id="paidInvoices">R$ 0,00</strong>
+</div>
+<button class="secondary primary" onclick="showTab('card')">Abrir cartão de crédito</button>
+</div>
 
-  <!-- FILTRO -->
-  <div class="card">
-    <div class="row">
-      <h3>Período financeiro</h3>
-      <span>📅</span>
-    </div>
+<div class="card">
+<h3>Últimas movimentações</h3>
+<div id="recent"></div>
+</div>
+</div>
 
-    <label>Escolha o mês</label>
-    <input type="month" id="month" onchange="render()">
-  </div>
+<!-- LANÇAMENTOS -->
+<div id="entries" class="section">
+<div class="card">
+<h3>Novo lançamento</h3>
+<label>Descrição</label>
+<input id="description" placeholder="Ex.: Salário, aluguel, mercado">
 
-  <!-- NOVO LANÇAMENTO -->
-  <div class="card">
-    <h3>Novo lançamento</h3>
+<div class="grid">
+<div>
+<label>Tipo</label>
+<select id="type">
+<option value="receita">Receita</option>
+<option value="despesa">Despesa</option>
+</select>
+</div>
+<div>
+<label>Valor (R$)</label>
+<input id="amount" type="number" min="0.01" step="0.01" placeholder="0,00">
+</div>
+</div>
 
-    <label>Descrição</label>
-    <input
-      id="description"
-      placeholder="Ex.: Salário, aluguel, mercado"
-    >
+<div class="grid">
+<div>
+<label>Categoria</label>
+<select id="category">
+<option>Salário</option>
+<option>Renda extra</option>
+<option>Moradia</option>
+<option>Alimentação</option>
+<option>Transporte</option>
+<option>Saúde</option>
+<option>Lazer</option>
+<option>Educação</option>
+<option>Assinaturas</option>
+<option>Compras</option>
+<option>Outros</option>
+</select>
+</div>
+<div>
+<label>Data</label>
+<input type="date" id="date">
+</div>
+</div>
+<button class="primary" onclick="addTransaction()">+ Salvar lançamento</button>
+</div>
 
-    <div class="grid">
-      <div>
-        <label>Tipo</label>
-        <select id="type">
-          <option value="receita">Receita</option>
-          <option value="despesa">Despesa</option>
-        </select>
-      </div>
+<div class="card">
+<div class="row">
+<h3>Histórico</h3>
+<span class="small" id="entryCount">0 registros</span>
+</div>
+<div id="transactions"></div>
+</div>
+</div>
 
-      <div>
-        <label>Valor (R$)</label>
-        <input
-          id="amount"
-          type="number"
-          min="0.01"
-          step="0.01"
-          placeholder="0,00"
-        >
-      </div>
-    </div>
+<!-- CARTÃO -->
+<div id="card" class="section">
+<div class="card balance-card">
+<div class="row">
+<strong>Meu cartão</strong>
+<span>💳</span>
+</div>
+<div class="small" style="color:#d6ebdd;margin-top:18px">FATURAS EM ABERTO</div>
+<div class="balance" id="cardOpenTotal">R$ 0,00</div>
+<div class="small" style="color:#d6ebdd">Controle manual de faturas</div>
+</div>
 
-    <div class="grid">
-      <div>
-        <label>Categoria</label>
-        <select id="category">
-          <option>Salário</option>
-          <option>Renda extra</option>
-          <option>Moradia</option>
-          <option>Alimentação</option>
-          <option>Transporte</option>
-          <option>Saúde</option>
-          <option>Lazer</option>
-          <option>Educação</option>
-          <option>Assinaturas</option>
-          <option>Compras</option>
-          <option>Outros</option>
-        </select>
-      </div>
+<div class="card">
+<h3>Registrar compra no cartão</h3>
+<p class="small">Registre compras e parcelas sem alterar novamente o saldo da conta.</p>
 
-      <div>
-        <label>Data</label>
-        <input type="date" id="date">
-      </div>
-    </div>
+<label>Descrição da compra</label>
+<input id="purchaseDescription" placeholder="Ex.: Supermercado">
 
-    <button onclick="addTransaction()">
-      + Salvar lançamento
-    </button>
-  </div>
+<div class="grid">
+<div>
+<label>Valor total (R$)</label>
+<input id="purchaseAmount" type="number" min="0.01" step="0.01">
+</div>
+<div>
+<label>Data da compra</label>
+<input id="purchaseDate" type="date">
+</div>
+</div>
 
-  <!-- MOVIMENTAÇÕES -->
-  <div class="card">
-    <div class="row">
-      <h3>Movimentações</h3>
-      <span class="small" id="count">0 registros</span>
-    </div>
+<div class="grid">
+<div>
+<label>Categoria</label>
+<select id="purchaseCategory">
+<option>Alimentação</option>
+<option>Moradia</option>
+<option>Transporte</option>
+<option>Saúde</option>
+<option>Lazer</option>
+<option>Compras</option>
+<option>Assinaturas</option>
+<option>Outros</option>
+</select>
+</div>
+<div>
+<label>Parcelas</label>
+<input id="purchaseInstallments" type="number" min="1" max="48" value="1">
+</div>
+</div>
+<button class="primary" onclick="addPurchase()">Registrar compra</button>
+</div>
 
-    <div id="transactions"></div>
-  </div>
+<div class="card">
+<h3>Registrar fatura manual</h3>
+<label>Nome da fatura</label>
+<input id="invoiceDescription" placeholder="Ex.: Fatura do cartão">
 
-  <!-- SEGURANÇA -->
-  <div class="card">
-    <h3>Segurança e dados</h3>
+<div class="grid">
+<div>
+<label>Valor da fatura (R$)</label>
+<input id="invoiceAmount" type="number" min="0.01" step="0.01">
+</div>
+<div>
+<label>Vencimento</label>
+<input id="invoiceDue" type="date">
+</div>
+</div>
 
-    <p class="small">
-      Seus lançamentos são criptografados e guardados
-      no armazenamento deste navegador.
-    </p>
+<label>Mês de referência</label>
+<input id="invoiceMonth" type="month">
+<button class="primary" onclick="addInvoice()">Salvar fatura</button>
+</div>
 
-    <button class="secondary" onclick="backup()">
-      ↓ Exportar backup criptografado
-    </button>
+<div class="card">
+<h3>Faturas</h3>
+<div id="invoices"></div>
+</div>
 
-    <button class="secondary" onclick="changePassword()">
-      Alterar senha
-    </button>
+<div class="card">
+<h3>Compras registradas</h3>
+<div id="purchases"></div>
+</div>
+</div>
 
-    <button class="secondary" onclick="lockApp()">
-      Bloquear aplicativo
-    </button>
-  </div>
+<!-- RELATÓRIOS -->
+<div id="reports" class="section">
+<div class="card">
+<h3>Relatório financeiro</h3>
+<label>Ano de referência</label>
+<input type="number" id="reportYear" min="2000" max="2100" onchange="renderReports()">
+<div class="grid" style="margin-top:15px">
+<div class="summary">
+<span class="small">Receitas no ano</span>
+<strong class="value green" id="yearIncome">R$ 0,00</strong>
+</div>
+<div class="summary">
+<span class="small">Despesas no ano</span>
+<strong class="value red" id="yearExpense">R$ 0,00</strong>
+</div>
+</div>
+<div class="summary" style="margin-top:12px">
+<span class="small">Resultado anual</span>
+<strong class="value" id="yearBalance">R$ 0,00</strong>
+</div>
+</div>
 
+<div class="card">
+<h3>Despesas por categoria</h3>
+<div id="categoryReport"></div>
+</div>
+
+<div class="card">
+<h3>Resumo dos meses</h3>
+<div id="monthlyReport"></div>
+</div>
+</div>
+
+<!-- SEGURANÇA -->
+<div class="card">
+<h3>Segurança e dados</h3>
+<p class="small">Os dados são criptografados e armazenados neste navegador.</p>
+<button class="secondary primary" onclick="backup()">↓ Exportar backup criptografado</button>
+<label>Restaurar backup</label>
+<input type="file" id="restoreFile" accept=".json,application/json">
+<button class="secondary primary" onclick="restoreBackup()">Restaurar arquivo</button>
+<button class="secondary primary" onclick="changePassword()">Alterar senha</button>
+<button class="danger primary" onclick="lockApp()">Bloquear aplicativo</button>
+</div>
 </section>
 </main>
 
 <script>
-const DB = "meuFinanceiroEncryptedV1";
-const SALT = "meuFinanceiroSaltV1";
+const DB="meuFinanceiroEncryptedV1";
+const SALT="meuFinanceiroSaltV1";
+let data={transactions:[],invoices:[],purchases:[]};
+let cryptoKey=null;
 
-let transactions = [];
-let cryptoKey = null;
+const $=id=>document.getElementById(id);
+const money=n=>Number(n).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 
-const money = n =>
-  Number(n).toLocaleString("pt-BR", {
-    style:"currency",
-    currency:"BRL"
-  });
-
-function localDate() {
-  const d = new Date();
-  const offset = d.getTimezoneOffset();
-  return new Date(d.getTime() - offset * 60000)
-    .toISOString().slice(0,10);
+function today(){
+ const d=new Date();
+ return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
 }
 
-async function derive(password,salt) {
-  const material = await crypto.subtle.importKey(
-    "raw",
-    new TextEncoder().encode(password),
-    "PBKDF2",
-    false,
-    ["deriveKey"]
-  );
-
-  return crypto.subtle.deriveKey(
-    {
-      name:"PBKDF2",
-      salt,
-      iterations:310000,
-      hash:"SHA-256"
-    },
-    material,
-    {name:"AES-GCM",length:256},
-    false,
-    ["encrypt","decrypt"]
-  );
+function safe(v){
+ return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
-async function encrypt(data) {
-  const iv = crypto.getRandomValues(new Uint8Array(12));
-  const bytes = new TextEncoder().encode(JSON.stringify(data));
-
-  const encrypted = await crypto.subtle.encrypt(
-    {name:"AES-GCM",iv},
-    cryptoKey,
-    bytes
-  );
-
-  return JSON.stringify({
-    iv:Array.from(iv),
-    data:Array.from(new Uint8Array(encrypted))
-  });
+async function derive(password,salt){
+ const material=await crypto.subtle.importKey("raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveKey"]);
+ return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:310000,hash:"SHA-256"},material,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
 }
 
-async function decrypt(blob) {
-  const obj = JSON.parse(blob);
-
-  const plain = await crypto.subtle.decrypt(
-    {
-      name:"AES-GCM",
-      iv:new Uint8Array(obj.iv)
-    },
-    cryptoKey,
-    new Uint8Array(obj.data)
-  );
-
-  return JSON.parse(new TextDecoder().decode(plain));
+async function encrypt(value){
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const result=await crypto.subtle.encrypt({name:"AES-GCM",iv},cryptoKey,new TextEncoder().encode(JSON.stringify(value)));
+ return JSON.stringify({iv:Array.from(iv),data:Array.from(new Uint8Array(result))});
 }
 
-async function enterApp() {
-  const password = document.getElementById("password").value;
-  const error = document.getElementById("error");
+async function decrypt(blob,key=cryptoKey){
+ const obj=JSON.parse(blob);
+ const result=await crypto.subtle.decrypt({name:"AES-GCM",iv:new Uint8Array(obj.iv)},key,new Uint8Array(obj.data));
+ return JSON.parse(new TextDecoder().decode(result));
+}
 
-  error.textContent = "";
+function normalize(v){
+ if(Array.isArray(v))return {transactions:v,invoices:[],purchases:[]};
+ return {
+  transactions:Array.isArray(v.transactions)?v.transactions:[],
+  invoices:Array.isArray(v.invoices)?v.invoices:[],
+  purchases:Array.isArray(v.purchases)?v.purchases:[]
+ };
+}
 
-  if(password.length < 10) {
-    error.textContent =
-      "A senha deve ter pelo menos 10 caracteres.";
-    return;
+async function save(){
+ localStorage.setItem(DB,await encrypt(data));
+}
+
+async function enterApp(){
+ const password=$("password").value;
+ $("error").textContent="";
+ if(password.length<10){$("error").textContent="Use pelo menos 10 caracteres.";return;}
+ try{
+  let saltText=localStorage.getItem(SALT);
+  if(!saltText){
+   const salt=crypto.getRandomValues(new Uint8Array(16));
+   saltText=Array.from(salt).join(",");
+   localStorage.setItem(SALT,saltText);
+   cryptoKey=await derive(password,salt);
+   await save();
+  }else{
+   cryptoKey=await derive(password,new Uint8Array(saltText.split(",").map(Number)));
+   const stored=localStorage.getItem(DB);
+   if(!stored)throw Error();
+   data=normalize(await decrypt(stored));
   }
+  $("login").style.display="none";
+  $("app").style.display="block";
+  $("password").value="";
+  $("month").value=today().slice(0,7);
+  $("date").value=today();
+  $("purchaseDate").value=today();
+  $("invoiceDue").value=today();
+  $("invoiceMonth").value=today().slice(0,7);
+  $("reportYear").value=new Date().getFullYear();
+  renderAll();
+ }catch(e){
+  cryptoKey=null;
+  $("error").textContent="Senha incorreta ou dados inválidos.";
+ }
+}
 
-  try {
-    let saltText = localStorage.getItem(SALT);
+function showTab(name){
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+ $(name).classList.add("active");
+ document.querySelector('[data-tab="'+name+'"]').classList.add("active");
+}
 
-    if(!saltText) {
-      const salt = crypto.getRandomValues(
-        new Uint8Array(16)
-      );
+async function addTransaction(){
+ const description=$("description").value.trim();
+ const amount=Number($("amount").value);
+ const date=$("date").value;
+ if(!description||!Number.isFinite(amount)||amount<=0||!date){alert("Preencha todos os campos.");return;}
+ data.transactions.push({id:crypto.randomUUID(),description,amount,date,type:$("type").value,category:$("category").value});
+ await save();
+ $("description").value="";
+ $("amount").value="";
+ renderAll();
+}
 
-      saltText = Array.from(salt).join(",");
-      localStorage.setItem(SALT,saltText);
+async function removeTransaction(id){
+ if(!confirm("Excluir lançamento?"))return;
+ data.transactions=data.transactions.filter(t=>t.id!==id);
+ await save();renderAll();
+}
 
-      cryptoKey = await derive(password,salt);
-      transactions = [];
+async function addPurchase(){
+ const description=$("purchaseDescription").value.trim();
+ const amount=Number($("purchaseAmount").value);
+ const date=$("purchaseDate").value;
+ const installments=Number($("purchaseInstallments").value);
+ if(!description||!Number.isFinite(amount)||amount<=0||!date||!Number.isInteger(installments)||installments<1||installments>48){alert("Confira os dados da compra.");return;}
+ data.purchases.push({id:crypto.randomUUID(),description,amount,date,installments,category:$("purchaseCategory").value});
+ await save();renderAll();
+ $("purchaseDescription").value="";
+ $("purchaseAmount").value="";
+ $("purchaseInstallments").value="1";
+}
 
-      await save();
-    } else {
-      cryptoKey = await derive(
-        password,
-        new Uint8Array(
-          saltText.split(",").map(Number)
-        )
-      );
+async function removePurchase(id){
+ if(!confirm("Excluir compra?"))return;
+ data.purchases=data.purchases.filter(p=>p.id!==id);
+ await save();renderAll();
+}
 
-      const stored = localStorage.getItem(DB);
+async function addInvoice(){
+ const description=$("invoiceDescription").value.trim();
+ const amount=Number($("invoiceAmount").value);
+ const due=$("invoiceDue").value;
+ const month=$("invoiceMonth").value;
+ if(!description||!Number.isFinite(amount)||amount<=0||!due||!month){alert("Preencha todos os campos.");return;}
+ data.invoices.push({id:crypto.randomUUID(),description,amount,due,month,status:"pendente"});
+ await save();renderAll();
+ $("invoiceDescription").value="";
+ $("invoiceAmount").value="";
+}
 
-      if(!stored) {
-        throw new Error("Dados não encontrados.");
-      }
+async function toggleInvoice(id){
+ const i=data.invoices.find(x=>x.id===id);
+ if(!i)return;
+ i.status=i.status==="pago"?"pendente":"pago";
+ await save();renderAll();
+}
 
-      transactions = await decrypt(stored);
-    }
+async function removeInvoice(id){
+ if(!confirm("Excluir fatura?"))return;
+ data.invoices=data.invoices.filter(i=>i.id!==id);
+ await save();renderAll();
+}
 
-    document.getElementById("login").style.display="none";
-    document.getElementById("app").style.display="block";
-    document.getElementById("password").value="";
+function renderAll(){
+ renderHome();renderEntries();renderCard();renderReports();
+}
 
-    document.getElementById("month").value =
-      localDate().slice(0,7);
+function renderHome(){
+ const month=$("month").value;
+ const list=data.transactions.filter(t=>t.date.startsWith(month));
+ const inc=list.filter(t=>t.type==="receita").reduce((s,t)=>s+t.amount,0);
+ const exp=list.filter(t=>t.type==="despesa").reduce((s,t)=>s+t.amount,0);
+ $("income").textContent=money(inc);
+ $("expense").textContent=money(exp);
+ $("balance").textContent=money(inc-exp);
+ $("balanceIncome").textContent="Receitas: "+money(inc);
+ $("balanceExpense").textContent="Despesas: "+money(exp);
+ $("pendingInvoices").textContent=money(data.invoices.filter(i=>i.status==="pendente").reduce((s,i)=>s+i.amount,0));
+ $("paidInvoices").textContent=money(data.invoices.filter(i=>i.status==="pago").reduce((s,i)=>s+i.amount,0));
+ const recent=data.transactions.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+ $("recent").innerHTML=recent.map(t=>`<div class="item row"><div><strong>${safe(t.description)}</strong><div class="small">${safe(t.category)} · ${t.date.split("-").reverse().join("/")}</div></div><strong class="${t.type==="receita"?"green":"red"}">${t.type==="receita"?"+":"-"} ${money(t.amount)}</strong></div>`).join("")||'<div class="empty">Nenhum lançamento cadastrado.</div>';
+}
 
-    document.getElementById("date").value =
-      localDate();
+function renderEntries(){
+ const month=$("month").value;
+ const list=data.transactions.filter(t=>t.date.startsWith(month)).slice().sort((a,b)=>b.date.localeCompare(a.date));
+ $("entryCount").textContent=list.length+" registros";
+ $("transactions").innerHTML=list.map(t=>`<div class="item"><div class="row"><strong>${safe(t.description)}</strong><strong class="${t.type==="receita"?"green":"red"}">${t.type==="receita"?"+":"-"} ${money(t.amount)}</strong></div><div class="row" style="margin-top:8px"><span class="small">${safe(t.category)} · ${t.date.split("-").reverse().join("/")}</span><button class="danger" onclick="removeTransaction('${t.id}')">Excluir</button></div></div>`).join("")||'<div class="empty">Nenhum lançamento neste mês.</div>';
+}
 
-    render();
+function renderCard(){
+ const pending=data.invoices.filter(i=>i.status==="pendente").reduce((s,i)=>s+i.amount,0);
+ $("cardOpenTotal").textContent=money(pending);
+ $("invoices").innerHTML=data.invoices.slice().sort((a,b)=>a.due.localeCompare(b.due)).map(i=>`<div class="item"><div class="row"><strong>${safe(i.description)}</strong><strong>${money(i.amount)}</strong></div><div class="row" style="margin-top:8px"><span class="small">Vencimento: ${i.due.split("-").reverse().join("/")} · ${i.month}</span><span class="badge ${i.status==="pago"?"paid":"pending"}">${i.status==="pago"?"Paga":"Pendente"}</span></div><div class="grid" style="margin-top:9px"><button class="secondary" onclick="toggleInvoice('${i.id}')">${i.status==="pago"?"Marcar pendente":"Marcar paga"}</button><button class="danger" onclick="removeInvoice('${i.id}')">Excluir</button></div></div>`).join("")||'<div class="empty">Nenhuma fatura cadastrada.</div>';
+ $("purchases").innerHTML=data.purchases.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<div class="item"><div class="row"><strong>${safe(p.description)}</strong><strong>${money(p.amount)}</strong></div><div class="row" style="margin-top:7px"><span class="small">${safe(p.category)} · ${p.date.split("-").reverse().join("/")}</span><span class="small">${p.installments}x de ${money(p.amount/p.installments)}</span></div><div style="margin-top:8px;text-align:right"><button class="danger" onclick="removePurchase('${p.id}')">Excluir compra</button></div></div>`).join("")||'<div class="empty">Nenhuma compra registrada.</div>';
+}
 
-  } catch(e) {
-    cryptoKey = null;
-    error.textContent =
-      "Senha incorreta ou dados inválidos.";
+function renderReports(){
+ if(!$("reportYear").value)return;
+ const year=String($("reportYear").value);
+ const list=data.transactions.filter(t=>t.date.startsWith(year));
+ const inc=list.filter(t=>t.type==="receita").reduce((s,t)=>s+t.amount,0);
+ const exp=list.filter(t=>t.type==="despesa").reduce((s,t)=>s+t.amount,0);
+ $("yearIncome").textContent=money(inc);
+ $("yearExpense").textContent=money(exp);
+ $("yearBalance").textContent=money(inc-exp);
+ const categories={};
+ list.filter(t=>t.type==="despesa").forEach(t=>categories[t.category]=(categories[t.category]||0)+t.amount);
+ const total=Object.values(categories).reduce((a,b)=>a+b,0);
+ $("categoryReport").innerHTML=Object.entries(categories).sort((a,b)=>b[1]-a[1]).map(([name,value])=>`<div style="margin-bottom:15px"><div class="row"><strong>${safe(name)}</strong><span>${money(value)}</span></div><div class="bar" style="margin-top:7px"><span style="width:${total?value/total*100:0}%"></span></div><div class="small">${total?(value/total*100).toFixed(1):0}% das despesas</div></div>`).join("")||'<div class="empty">Sem despesas neste ano.</div>';
+ const names=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+ $("monthlyReport").innerHTML=names.map((name,index)=>{
+  const m=year+"-"+String(index+1).padStart(2,"0");
+  const entries=list.filter(t=>t.date.startsWith(m));
+  const mi=entries.filter(t=>t.type==="receita").reduce((s,t)=>s+t.amount,0);
+  const me=entries.filter(t=>t.type==="despesa").reduce((s,t)=>s+t.amount,0);
+  return `<div class="item"><div class="row"><strong>${name}</strong><strong>${money(mi-me)}</strong></div><div class="small">Entradas ${money(mi)} · Saídas ${money(me)}</div></div>`;
+ }).join("");
+}
+
+function backup(){
+ const content=JSON.stringify({version:2,salt:localStorage.getItem(SALT),database:localStorage.getItem(DB)});
+ const blob=new Blob([content],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="meu-financeiro-backup.json";a.click();
+ URL.revokeObjectURL(url);
+}
+
+async function restoreBackup(){
+ const file=$("restoreFile").files[0];
+ if(!file){alert("Selecione um backup.");return;}
+ if(!confirm("A restauração substituirá os dados atuais. Continuar?"))return;
+ try{
+  const b=JSON.parse(await file.text());
+  if(!b.salt||!b.database)throw Error();
+  const password=prompt("Digite a senha do backup:");
+  if(!password)return;
+  const salt=new Uint8Array(b.salt.split(",").map(Number));
+  const key=await derive(password,salt);
+  const restored=normalize(await decrypt(b.database,key));
+  const oldDB=localStorage.getItem(DB);
+  const oldSalt=localStorage.getItem(SALT);
+  const oldKey=cryptoKey;
+  try{
+   cryptoKey=key;data=restored;
+   localStorage.setItem(SALT,b.salt);
+   await save();
+  }catch(e){
+   cryptoKey=oldKey;
+   if(oldDB===null)localStorage.removeItem(DB);else localStorage.setItem(DB,oldDB);
+   if(oldSalt===null)localStorage.removeItem(SALT);else localStorage.setItem(SALT,oldSalt);
+   throw e;
   }
+  renderAll();
+  alert("Backup restaurado!");
+ }catch(e){
+  alert("Não foi possível restaurar. Confira arquivo e senha.");
+ }
 }
 
-async function save() {
-  const encrypted = await encrypt(transactions);
-  localStorage.setItem(DB,encrypted);
+async function changePassword(){
+ const next=prompt("Nova senha (mínimo 10 caracteres):");
+ if(!next||next.length<10){alert("Senha muito curta.");return;}
+ const salt=new Uint8Array(localStorage.getItem(SALT).split(",").map(Number));
+ cryptoKey=await derive(next,salt);
+ await save();
+ alert("Senha alterada. Guarde sua nova senha.");
 }
 
-async function addTransaction() {
-  const description =
-    document.getElementById("description").value.trim();
-
-  const amount =
-    Number(document.getElementById("amount").value);
-
-  const date =
-    document.getElementById("date").value;
-
-  if(
-    !description ||
-    !Number.isFinite(amount) ||
-    amount <= 0 ||
-    !date
-  ) {
-    alert("Preencha descrição, valor e data corretamente.");
-    return;
-  }
-
-  transactions.push({
-    id:crypto.randomUUID(),
-    description,
-    amount,
-    date,
-    type:document.getElementById("type").value,
-    category:document.getElementById("category").value
-  });
-
-  await save();
-
-  document.getElementById("description").value="";
-  document.getElementById("amount").value="";
-
-  render();
+function lockApp(){
+ cryptoKey=null;
+ data={transactions:[],invoices:[],purchases:[]};
+ $("app").style.display="none";
+ $("login").style.display="block";
+ $("loginTitle").textContent="Bem-vindo de volta!";
+ $("loginHelp").textContent="Digite sua senha para acessar.";
 }
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g,c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[c]);
-}
-
-function render() {
-  const month = document.getElementById("month").value;
-
-  const list = transactions.filter(t =>
-    t.date.startsWith(month)
-  );
-
-  const income = list
-    .filter(t => t.type === "receita")
-    .reduce((s,t) => s+t.amount,0);
-
-  const expense = list
-    .filter(t => t.type === "despesa")
-    .reduce((s,t) => s+t.amount,0);
-
-  const balance = income-expense;
-
-  document.getElementById("income").textContent =
-    money(income);
-
-  document.getElementById("expense").textContent =
-    money(expense);
-
-  document.getElementById("balance").textContent =
-    money(balance);
-
-  document.getElementById("balanceIncome").textContent =
-    "Receitas: "+money(income);
-
-  document.getElementById("balanceExpense").textContent =
-    "Despesas: "+money(expense);
-
-  document.getElementById("count").textContent =
-    list.length+" registros";
-
-  document.getElementById("transactions").innerHTML =
-    list.slice().reverse().map(t => `
-      <div class="item">
-        <div class="row">
-          <strong>${escapeHTML(t.description)}</strong>
-          <strong class="${t.type==="receita"?"green":"red"}">
-            ${t.type==="receita"?"+":"-"} ${money(t.amount)}
-          </strong>
-        </div>
-
-        <div class="row small" style="margin-top:8px">
-          <span>
-            ${escapeHTML(t.category)}
-            · ${t.date.split("-").reverse().join("/")}
-          </span>
-
-          <button class="delete"
-            onclick="removeTransaction('${t.id}')">
-            Excluir
-          </button>
-        </div>
-      </div>
-    `).join("") ||
-    '<div class="empty">Nenhuma movimentação neste mês.</div>';
-}
-
-async function removeTransaction(id) {
-  if(!confirm("Deseja excluir este lançamento?")) return;
-
-  transactions = transactions.filter(t => t.id !== id);
-
-  await save();
-  render();
-}
-
-function backup() {
-  const content = JSON.stringify({
-    version:1,
-    salt:localStorage.getItem(SALT),
-    database:localStorage.getItem(DB)
-  });
-
-  const blob = new Blob(
-    [content],
-    {type:"application/json"}
-  );
-
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-
-  a.href = url;
-  a.download = "meu-financeiro-backup.json";
-  a.click();
-
-  URL.revokeObjectURL(url);
-}
-
-async function changePassword() {
-  const next = prompt(
-    "Digite a nova senha (mínimo 10 caracteres):"
-  );
-
-  if(!next || next.length < 10) {
-    alert("A senha deve ter pelo menos 10 caracteres.");
-    return;
-  }
-
-  const salt = new Uint8Array(
-    localStorage.getItem(SALT).split(",").map(Number)
-  );
-
-  cryptoKey = await derive(next,salt);
-
-  await save();
-
-  alert("Senha alterada com sucesso.");
-}
-
-function lockApp() {
-  cryptoKey = null;
-  transactions = [];
-
-  document.getElementById("app").style.display="none";
-  document.getElementById("login").style.display="block";
-
-  document.getElementById("loginTitle").textContent =
-    "Bem-vindo de volta!";
-
-  document.getElementById("loginHelp").textContent =
-    "Digite sua senha para acessar.";
-}
-
-if(!window.crypto || !window.crypto.subtle) {
-  alert(
-    "Abra o aplicativo em uma conexão HTTPS segura."
-  );
-} else {
-  document.getElementById("login").style.display="block";
-
-  if(!localStorage.getItem(SALT)) {
-    document.getElementById("loginTitle").textContent =
-      "Crie sua senha";
-  }
+if(!window.crypto?.subtle){
+ alert("Abra o aplicativo usando HTTPS.");
+}else{
+ $("login").style.display="block";
+ if(!localStorage.getItem(SALT)){
+  $("loginTitle").textContent="Crie sua senha";
+ }
 }
 </script>
 
-</body>
-</html>
